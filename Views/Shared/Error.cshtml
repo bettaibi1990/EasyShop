@@ -1,0 +1,83 @@
+﻿using EasyShop_Identity.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+
+namespace EasyShop_Identity.Data
+{
+    public class DbInitializer
+    {
+        private readonly AppDbContext _context;
+        private readonly UserManager<IdentityUser>
+    _userManager;
+    private readonly RoleManager<IdentityRole>
+        _roleManager;
+
+        public DbInitializer(AppDbContext context,
+        UserManager<IdentityUser>
+            userManager,
+            RoleManager<IdentityRole>
+                roleManager)
+                {
+                _context = context;
+                _userManager = userManager;
+                _roleManager = roleManager;
+                }
+
+                public async Task Initialize()
+                {
+                // Appliquer les migrations
+                await _context.Database.MigrateAsync();
+
+                // Créer les rôles
+                if (!await _roleManager.RoleExistsAsync("Admin"))
+                await _roleManager.CreateAsync(new IdentityRole("Admin"));
+
+                if (!await _roleManager.RoleExistsAsync("User"))
+                await _roleManager.CreateAsync(new IdentityRole("User"));
+
+                // Créer l'admin par défaut
+                var adminUser = await _userManager.FindByEmailAsync("admin@eshop.com");
+                if (adminUser == null)
+                {
+                adminUser = new IdentityUser
+                {
+                UserName = "admin@eshop.com",
+                Email = "admin@eshop.com",
+                EmailConfirmed = true
+                };
+                await _userManager.CreateAsync(adminUser, "Admin123!");
+                await _userManager.AddToRoleAsync(adminUser, "Admin");
+                }
+
+                // Catégories par défaut
+                if (!_context.Categories.Any())
+                {
+                _context.Categories.AddRange(
+                new Category { Name = "Catégorie 1" },
+                new Category { Name = "Catégorie 2" },
+                new Category { Name = "Catégorie 3" },
+                new Category { Name = "Catégorie 4" }
+                );
+                await _context.SaveChangesAsync();
+                }
+
+                // Produits par défaut
+                if (!_context.Products.Any())
+                {
+                _context.Products.AddRange(
+                new Product { Name = "Produit 1", Price = 10, CategoryId = 1 },
+                new Product { Name = "Produit 2", Price = 20, CategoryId = 2 },
+                new Product { Name = "Produit 3", Price = 30, CategoryId = 3 },
+                new Product { Name = "Produit 4", Price = 40, CategoryId = 4 },
+                new Product { Name = "Produit 5", Price = 50, CategoryId = 1 },
+                new Product { Name = "Produit 6", Price = 60, CategoryId = 2 },
+                new Product { Name = "Produit 7", Price = 70, CategoryId = 3 },
+                new Product { Name = "Produit 8", Price = 80, CategoryId = 4 },
+                new Product { Name = "Produit 9", Price = 90, CategoryId = 1 },
+                new Product { Name = "Produit 10", Price = 100, CategoryId = 2 }
+                );
+                await _context.SaveChangesAsync();
+                }
+                }
+                }
+                }

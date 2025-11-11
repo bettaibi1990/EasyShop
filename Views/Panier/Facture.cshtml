@@ -1,0 +1,63 @@
+﻿@model IEnumerable<EasyShop_Identity.Models.Help.CartItem>
+@{
+    ViewData["Title"] = "Facture";
+    decimal total = Model.Sum(p => p.Price * p.Quantity);
+}
+
+<div class="container">
+    <h2 class="text-center mb-4">🧾 Facture de votre commande</h2>
+
+    <div class="card shadow-sm mb-4 mx-auto" style="max-width:700px">
+        <div class="card-header bg-success text-white text-center">
+            <h4 class="mb-0">EasyShop - Facture</h4>
+            <small>Commande du @DateTime.Now.ToString("dd/MM/yyyy \u00E0 HH:mm")</small>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Produit</th>
+                            <th class="text-center">Quantité</th>
+                            <th class="text-end">Prix Unitaire</th>
+                            <th class="text-end">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Name</td>
+                                <td class="text-center">@item.Quantity</td>
+                                <td class="text-end">@item.Price.ToString("0.000") DT</td>
+                                <td class="text-end fw-bold">@((item.Price * item.Quantity).ToString("0.000")) DT</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Total à payer :</h5>
+                <h4 class="text-success mb-0">@total.ToString("0.000") DT</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center">
+        <a asp-action="DownloadFacture" class="btn btn-primary btn-lg me-2">
+            📥 Télécharger la facture
+        </a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary btn-lg">
+            🏠 Retour à l'accueil
+        </a>
+    </div>
+
+    <div class="alert alert-info mt-4 text-center">
+        <strong>Merci pour votre achat !</strong><br />
+        Votre commande a été enregistrée avec succès. Vous recevrez un email de confirmation.
+    </div>
+</div>

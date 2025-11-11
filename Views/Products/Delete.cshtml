@@ -1,0 +1,51 @@
+﻿@model EasyShop_Identity.Models.Product
+
+@{
+    ViewData["Title"] = "Supprimer le produit";
+}
+
+<h2 class="mb-4 text-danger">Supprimer le produit</h2>
+
+<div class="card border-danger">
+    <div class="card-header bg-danger text-white">
+        <h5 class="mb-0">Confirmation de suppression</h5>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-warning">
+            <h6>Attention ! Cette action est irreversible.</h6>
+            <p class="mb-0">Vous etes sur le point de supprimer definitivement ce produit.</p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-3">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl" alt="@Model.Name" class="img-fluid rounded" />
+                }
+                else
+                {
+                    <div class="bg-light rounded d-flex align-items-center justify-content-center" style="height: 150px;">
+                        <span class="text-muted">No image</span>
+                    </div>
+                }
+            </div>
+            <div class="col-md-9">
+                <h5>@Model.Name</h5>
+                <p class="text-muted">@Model.Description</p>
+                <div class="d-flex gap-3">
+                    <span class="badge bg-secondary">@Model.Category?.Name</span>
+                    <span class="fw-bold text-success">@Model.Price.ToString("0.000") DT</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-danger">Confirmer la suppression</button>
+                <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>

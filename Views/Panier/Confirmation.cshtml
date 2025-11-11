@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Commande confirmée";
+}
+
+<div class="text-center mt-5">
+    <div class="card shadow-lg p-4 mx-auto" style="max-width: 600px;">
+        <div class="card-body">
+            <h2 class="text-success mb-3">🎉 Merci pour votre commande !</h2>
+            <p class="lead">
+                Votre commande a été enregistrée avec succès.<br />
+                Vous recevrez bientôt un e-mail de confirmation avec les détails de votre achat.
+            </p>
+
+            <hr />
+
+            <div class="my-3">
+                <h5>🧾 Résumé :</h5>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Date :</span>
+                        <strong>@DateTime.Now.ToString("dd/MM/yyyy HH:mm")</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Statut :</span>
+                        <strong class="text-success">Confirmée</strong>
+                    </li>
+                </ul>
+            </div>
+
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-3">
+                🏠 Retour à l’accueil
+            </a>
+            <a asp-controller="Panier" asp-action="Index" class="btn btn-outline-secondary mt-3 ms-2">
+                Voir mes commandes
+            </a>
+        </div>
+    </div>
+</div>

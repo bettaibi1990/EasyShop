@@ -1,0 +1,133 @@
+﻿﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+@inject IHttpContextAccessor HttpContextAccessor
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - EasyShop</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <style>
+        .cart-icon {
+            position: relative;
+            display: inline-block;
+            font-size: 1.4rem;
+            color: white;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -6px;
+            right: -10px;
+            background: red;
+            color: white;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+        }
+        
+        .navbar-nav .nav-link {
+            color: white !important;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">🛍️ EasyShop</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Products" asp-action="Index">Produits</a></li>
+
+                    @if (SignInManager.IsSignedIn(User) && User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" data-bs-toggle="dropdown">Administration</a>
+                            <ul class="dropdown-menu" aria-labelledby="adminDropdown">
+                                <li><a class="dropdown-item" asp-controller="Admin" asp-action="Index">Tableau de bord</a></li>
+                                <li><a class="dropdown-item" asp-controller="Admin" asp-action="Products">Gérer produits</a></li>
+                                <li><a class="dropdown-item" asp-controller="Admin" asp-action="Categories">Gérer catégories</a></li>
+                                <li><a class="dropdown-item" asp-controller="Admin" asp-action="Users">Gérer utilisateurs</a></li>
+                                <li><a class="dropdown-item" asp-controller="Admin" asp-action="Roles">Gérer rôles</a></li>
+                            </ul>
+                        </li>
+                    }
+                </ul>
+
+                <ul class="navbar-nav ms-auto align-items-center">
+                    @* Panier *@
+                    @{
+                        int cartCount = 0;
+                        var session = HttpContextAccessor.HttpContext?.Session;
+                        if (session != null)
+                        {
+                            var cartJson = session.GetString("Panier");
+                            if (!string.IsNullOrEmpty(cartJson))
+                            {
+                                try
+                                {
+                                    var items = System.Text.Json.JsonSerializer.Deserialize<List<EasyShop_Identity.Models.Help.CartItem>>(cartJson);
+                                    cartCount = items?.Sum(i => i.Quantity) ?? 0;
+                                }
+                                catch { cartCount = 0; }
+                            }
+                        }
+                    }
+                    <li class="nav-item me-3">
+                        <a class="nav-link position-relative" asp-controller="Panier" asp-action="Index">
+                            <span class="cart-icon">
+                                🛒
+                                <span class="cart-count">@cartCount</span>
+                            </span>
+                            Panier
+                        </a>
+                    </li>
+
+                    @* Compte utilisateur *@
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <li class="nav-item text-light mx-2">Bonjour, @User.Identity.Name!</li>
+                        <li class="nav-item">
+                            <form asp-controller="Account" asp-action="Logout" method="post">
+                                <button type="submit" class="btn btn-outline-light btn-sm">Déconnexion</button>
+                            </form>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item mx-1">
+                            <a class="btn btn-outline-light btn-sm" asp-controller="Account" asp-action="Login">Connexion</a>
+                        </li>
+                        <li class="nav-item mx-1">
+                            <a class="btn btn-success btn-sm" asp-controller="Account" asp-action="Register">Inscription</a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mt-4">
+        @RenderBody()
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <div class="container">
+            <p>&copy;  EasyShop - Developper par "bettaibi boubaker" Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,126 @@
+﻿@model IEnumerable<EasyShop_Identity.Models.Product>
+@{
+    ViewData["Title"] = "Produits disponibles";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>🛍️ Produits disponibles</h2>
+
+    <form method="get" asp-controller="Home" asp-action="Index" class="d-flex" style="max-width: 300px;">
+        <input type="text" name="search" value="@Context.Request.Query["search"]" class="form-control me-2" placeholder="🔍 Rechercher..." />
+        <button type="submit" class="btn btn-outline-primary">OK</button>
+    </form>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info text-center">Aucun produit trouvé.</div>
+}
+else
+{
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="@item.ImageUrl" class="card-img-top" alt="@item.Name" style="height:180px; object-fit:cover;" />
+                    <div class="card-body text-center">
+                        <h5 class="card-title">@item.Name</h5>
+                        <p class="text-muted">@item.Price.ToString("0.000") DT</p>
+
+                        <div class="d-flex justify-content-center gap-2">
+                            <!-- 👁️ BOUTON DÉTAILS AVEC LOGO -->
+                            <a asp-controller="Home" asp-action="Details" asp-route-id="@item.Id"
+                               class="btn btn-outline-primary btn-sm">
+                                👁️ Détails
+                            </a>
+
+                            <!-- 🛒 BOUTON AJOUTER AU PANIER AVEC LOGO -->
+                            <form asp-controller="Panier" asp-action="AddToCart" asp-route-id="@item.Id"
+                                  method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-success btn-sm">
+                                    🛒 Ajouter
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- 📄 PAGINATION -->
+    @if (ViewBag.TotalPages > 1)
+    {
+        <nav aria-label="Navigation des pages">
+            <ul class="pagination justify-content-center">
+                @{
+                    int currentPage = ViewBag.CurrentPage;
+                    int totalPages = ViewBag.TotalPages;
+                    string searchTerm = ViewBag.SearchTerm;
+                }
+
+                <!-- ◀️ PRÉCÉDENT -->
+                @if (currentPage > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link"
+                           href="@Url.Action("Index", new { page = currentPage - 1, search = searchTerm })">
+                            &laquo; Précédent
+                        </a>
+                    </li>
+                }
+                else
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link">&laquo; Précédent</span>
+                    </li>
+                }
+
+                <!-- 🔢 NUMÉROS DE PAGES -->
+                @for (int i = 1; i <= totalPages; i++)
+                {
+                    if (i == currentPage)
+                    {
+                        <li class="page-item active">
+                            <span class="page-link">@i</span>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="page-item">
+                            <a class="page-link"
+                               href="@Url.Action("Index", new { page = i, search = searchTerm })">
+                                @i
+                            </a>
+                        </li>
+                    }
+                }
+
+                <!-- ▶️ SUIVANT -->
+                @if (currentPage < totalPages)
+                {
+                    <li class="page-item">
+                        <a class="page-link"
+                           href="@Url.Action("Index", new { page = currentPage + 1, search = searchTerm })">
+                            Suivant &raquo;
+                        </a>
+                    </li>
+                }
+                else
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link">Suivant &raquo;</span>
+                    </li>
+                }
+            </ul>
+        </nav>
+
+        <!-- 📊 INFORMATION PAGINATION -->
+        <div class="text-center text-muted mt-2">
+            Page @currentPage sur @totalPages -
+            @(Model.Count()) produits affichés
+        </div>
+    }
+}

@@ -1,0 +1,26 @@
+﻿@model EasyShop_Identity.Models.Product
+<h3>Ajouter un Produit</h3>
+
+<form asp-action="AddProduct" method="post">
+    <div class="form-group">
+        <label>Nom</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Description</label>
+        <input asp-for="Description" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Prix</label>
+        <input asp-for="Price" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Image URL</label>
+        <input asp-for="ImageUrl" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Catégorie ID</label>
+        <input asp-for="CategoryId" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-success mt-3">Enregistrer</button>
+</form>

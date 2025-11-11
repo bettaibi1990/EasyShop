@@ -1,0 +1,11 @@
+﻿@model EasyShop_Identity.Models.Category
+<h3>Modifier Catégorie</h3>
+
+<form asp-action="EditCategory" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="form-group">
+        <label>Nom</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary mt-3">Modifier</button>
+</form>

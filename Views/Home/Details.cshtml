@@ -1,0 +1,79 @@
+﻿@model EasyShop_Identity.Models.Product
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="row">
+    <div class="col-md-6">
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" class="img-fluid rounded shadow" alt="@Model.Name" />
+        }
+        else
+        {
+            <div class="bg-light rounded d-flex align-items-center justify-content-center" style="height: 400px;">
+                <span class="text-muted fs-1">📷</span>
+            </div>
+        }
+    </div>
+
+    <div class="col-md-6">
+        <h1 class="display-5">@Model.Name</h1>
+
+        @if (Model.Category != null)
+        {
+            <span class="badge bg-secondary fs-6 mb-3">@Model.Category.Name</span>
+        }
+
+        <h3 class="text-success mb-4">@Model.Price.ToString("0.000") DT</h3>
+
+        <div class="mb-4">
+            <h5>Description</h5>
+            <p class="lead">@Model.Description</p>
+        </div>
+
+        <div class="d-grid gap-2 d-md-flex">
+            <form asp-controller="Panier" asp-action="AddToCart" asp-route-id="@Model.Id" method="post" class="me-2">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-success btn-lg">
+                    🛒 Ajouter au panier
+                </button>
+            </form>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-lg">
+                ← Retour aux produits
+            </a>
+        </div>
+
+        <div class="mt-4 p-3 bg-light rounded">
+            <h6>🚚 Livraison rapide</h6>
+            <p class="mb-0 small">Livraison gratuite pour les commandes supérieures à 100 DT</p>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>📋 Caractéristiques du produit</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li>✅ Garantie 1 an</li>
+                            <li>✅ Retour sous 30 jours</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li>✅ Support client 24/7</li>
+                            <li>✅ Paiement sécurisé</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

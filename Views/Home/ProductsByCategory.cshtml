@@ -1,0 +1,18 @@
+﻿@model IEnumerable<EasyShop_Identity.Models.Product>
+<h2>@ViewBag.CategoryName</h2>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-3 mb-4">
+            <div class="card h-100">
+                <img src="@item.ImageUrl" class="card-img-top" />
+                <div class="card-body text-center">
+                    <h5>@item.Name</h5>
+                    <p>@item.Price DT</p>
+                    <a asp-controller="Home" asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">Détails</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

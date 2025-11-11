@@ -1,0 +1,88 @@
+﻿﻿@{
+ViewData["Title"] = "Tableau de Bord Admin";
+}
+
+<h2 class="mb-4">📊 Tableau de Bord Administrateur</h2>
+
+<div class="row mt-4">
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body text-center">
+                <h3>@ViewBag.ProductsCount</h3>
+                <p>Produits</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-success">
+            <div class="card-body text-center">
+                <h3>@ViewBag.CategoriesCount</h3>
+                <p>Catégories</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body text-center">
+                <h3>@ViewBag.UsersCount</h3>
+                <p>Utilisateurs</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-info">
+            <div class="card-body text-center">
+                <h3>@ViewBag.RolesCount</h3>
+                <p>Rôles</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5>🚀 Actions Rapides</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex flex-wrap gap-2">
+                    <a asp-action="Products" class="btn btn-outline-primary">📦 Gérer Produits</a>
+                    <a asp-action="Categories" class="btn btn-outline-success">📁 Gérer Catégories</a>
+                    <a asp-action="Users" class="btn btn-outline-warning">👥 Gérer Utilisateurs</a>
+                    <a asp-action="Roles" class="btn btn-outline-info">🔐 Gérer Rôles</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>📈 Statistiques Récentes</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group">
+                    <li class="list-group-item">Dernier produit ajouté: Aujourd'hui</li>
+                    <li class="list-group-item">Utilisateurs connectés: @ViewBag.UsersCount</li>
+                    <li class="list-group-item">Commandes aujourd'hui: 0</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>⚙️ Configuration</h5>
+            </div>
+            <div class="card-body">
+                <p>Gérez tous les aspects de votre boutique en ligne depuis ce tableau de bord.</p>
+                <div class="alert alert-info">
+                    <small>💡 <strong>Astuce:</strong> Utilisez le menu déroulant "Administration" pour accéder rapidement aux différentes sections.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

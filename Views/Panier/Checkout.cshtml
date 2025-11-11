@@ -1,0 +1,46 @@
+﻿@model IEnumerable<EasyShop_Identity.Models.Product>
+@{
+    ViewData["Title"] = "Confirmation de commande";
+    decimal total = Model.Sum(p => p.Price);
+}
+
+<h2 class="text-center mb-4">🧾 Confirmation de votre commande</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning text-center">
+        Votre panier est vide. <a asp-controller="Home" asp-action="Index">Retour aux produits</a>
+    </div>
+}
+else
+{
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-dark text-white">
+            <strong>Détails des produits commandés</strong>
+        </div>
+        <ul class="list-group list-group-flush">
+            @foreach (var item in Model)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>@item.Name</strong>
+                    </div>
+                    <span>@item.Price.ToString("0.000") DT</span>
+                </li>
+            }
+        </ul>
+        <div class="card-footer d-flex justify-content-between align-items-center">
+            <h5>Total à payer :</h5>
+            <h5 class="text-success">@total.ToString("0.000") DT</h5>
+        </div>
+    </div>
+
+    <form asp-action="Confirmation" method="post" class="text-center">
+        <button type="submit" class="btn btn-success px-4">
+            ✅ Valider la commande
+        </button>
+        <a asp-action="Index" class="btn btn-secondary ms-2">
+            🔙 Retour au panier
+        </a>
+    </form>
+}
